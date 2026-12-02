@@ -10,7 +10,7 @@
 ## 1. Статус
 
 ### Реализовано
-- Каркас проекта (T-001/T-002/T-003, ветка `stage-1/foundation`): `project.godot` под Godot 4.7.2 (Jolt, слои, Input Map, типизация как ошибки), шины аудио, `Log`, `PhysicsLayers`, `AudioBuses`, GdUnit4 6.2.3, 3 набора юнит-тестов, скрипты `tools/run_tests.*`. **Не запускалось в Godot** — нужна проверка на машине автора.
+- Каркас проекта (T-001/T-002/T-003, ветка `stage-1/foundation`): `project.godot` под Godot 4.7.2 (Jolt, слои, Input Map, типизация как ошибки), шины аудио, `Log`, `PhysicsLayers`, `AudioBuses`, GdUnit4 6.2.3, 3 набора юнит-тестов, скрипты `tools/run_tests.*`. Проверено на Windows (Godot 4.7.2): импорт без ошибок, 8/8 тестов, сцена стартует.
 - Документы этапа 0: GDD, TECHNICAL_DESIGN, NETWORKING, DESTRUCTION_SYSTEM, NPC_AND_SQUADS, ROADMAP, TEST_PLAN, BACKLOG, CLAUDE.md, ADR.
 
 ### Текущие задачи
@@ -20,10 +20,10 @@
 - Нет (кода ещё нет).
 
 ### Технический долг
-- Нет.
+- `addons/gdUnit4/runtest.*` запускает Godot с `--remote-debug tcp://127.0.0.1:0`, из-за чего в начале вывода тестов две безвредные строки ERROR про удалённый отладчик. Убрать шум при настройке CI.
 
 ### Следующие приоритеты
-1. Проверить T-001–T-003 в редакторе (Windows), закоммитить сгенерированные Godot файлы `.uid`.
+1. Закоммитить сгенерированные Godot файлы `.uid`/`.import`.
 2. T-004 → T-005/T-006 → T-007/T-008/T-009 → T-012 (спайк).
 
 ---

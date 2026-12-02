@@ -15,6 +15,10 @@ if (-not $env:GODOT_BIN) {
     exit 2
 }
 
+# Godot prints harmless errors to stderr (e.g. the GdUnit remote debugger port); Windows PowerShell 5.1
+# turns native stderr into terminating errors under "Stop", so only the exit code decides from here on.
+$ErrorActionPreference = "Continue"
+
 # Make sure the import cache (.godot/) and class_name registry exist on a fresh clone.
 & $env:GODOT_BIN --headless --path . --import *> $null
 

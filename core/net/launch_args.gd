@@ -6,12 +6,19 @@ extends RefCounted
 ##   --port=N                   port for host/connect
 ##   --quit-after-seconds=N     quit after N seconds and log a smoke-test summary
 ##   --smoke-use-lever          smoke test: toggle the test lever 2 s after joining
+##   --spike-npcs=N             T-012 spike: host spawns N dummy NPCs; any peer records metrics
+##   --spike-sync=MODE          T-012 spike sync mode: per_unit (default) or batched
+
+const SPIKE_SYNC_MODES: Array[StringName] = [&"per_unit", &"batched"]
+const MAX_SPIKE_NPCS: int = 256
 
 var host: bool = false
 var connect_address: String = ""
 var port: int = 0
 var quit_after_seconds: float = 0.0
 var smoke_use_lever: bool = false
+var spike_npcs: int = 0
+var spike_sync: StringName = &"per_unit"
 
 
 static func parse(args: PackedStringArray, default_port: int) -> LaunchArgs:
@@ -32,4 +39,12 @@ static func parse(args: PackedStringArray, default_port: int) -> LaunchArgs:
 			var seconds: String = arg.get_slice("=", 1)
 			if seconds.is_valid_float():
 				result.quit_after_seconds = maxf(seconds.to_float(), 0.0)
+		elif arg.begins_with("--spike-npcs="):
+			var npcs: String = arg.get_slice("=", 1)
+			if npcs.is_valid_int():
+				result.spike_npcs = clampi(npcs.to_int(), 0, MAX_SPIKE_NPCS)
+		elif arg.begins_with("--spike-sync="):
+			var mode: StringName = StringName(arg.get_slice("=", 1).strip_edges())
+			if mode in SPIKE_SYNC_MODES:
+				result.spike_sync = mode
 	return result

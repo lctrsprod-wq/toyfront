@@ -26,3 +26,17 @@ func test_rejects_invalid_port() -> void:
 func test_smoke_use_lever_flag() -> void:
 	var args: LaunchArgs = LaunchArgs.parse(PackedStringArray(["--smoke-use-lever"]), 24680)
 	assert_bool(args.smoke_use_lever).is_true()
+
+
+func test_spike_options() -> void:
+	var args: LaunchArgs = LaunchArgs.parse(PackedStringArray(["--spike-npcs=32", "--spike-sync=batched"]), 24680)
+	assert_int(args.spike_npcs).is_equal(32)
+	assert_str(String(args.spike_sync)).is_equal("batched")
+
+
+func test_spike_options_are_validated() -> void:
+	var args: LaunchArgs = LaunchArgs.parse(PackedStringArray(["--spike-npcs=100000", "--spike-sync=magic"]), 24680)
+	assert_int(args.spike_npcs).is_equal(LaunchArgs.MAX_SPIKE_NPCS)
+	assert_str(String(args.spike_sync)).is_equal("per_unit")
+	var none: LaunchArgs = LaunchArgs.parse(PackedStringArray(["--spike-npcs=abc"]), 24680)
+	assert_int(none.spike_npcs).is_equal(0)

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NpcDummyData" format=3]
+
+[ext_resource type="Script" path="res://game/npc/spike/npc_dummy_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"spike_dummy"
+move_speed = 3.5
+waypoint_reach = 0.6
+spawn_radius = 18.0

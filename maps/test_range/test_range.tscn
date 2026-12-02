@@ -28,6 +28,14 @@ albedo_color = Color(0.62, 0.6, 0.58, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sand"]
 albedo_color = Color(0.85, 0.76, 0.52, 1)
 
+[sub_resource type="NavigationMesh" id="NavigationMesh_range"]
+geometry_parsed_geometry_type = 1
+geometry_source_geometry_mode = 1
+geometry_source_group_name = &"navigation_source"
+agent_height = 1.75
+agent_radius = 0.5
+agent_max_climb = 0.5
+
 [node name="TestRange" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -37,7 +45,10 @@ environment = SubResource("Environment_main")
 transform = Transform3D(0.866, 0, 0.5, 0.433, -0.5, -0.75, 0.25, 0.866, -0.433, 0, 20, 0)
 shadow_enabled = true
 
-[node name="Geometry" type="Node3D" parent="."]
+[node name="Navigation" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_range")
+
+[node name="Geometry" type="Node3D" parent="." groups=["navigation_source"]]
 
 [node name="Ground" type="CSGBox3D" parent="Geometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)

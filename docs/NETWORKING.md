@@ -173,6 +173,7 @@ func request_build(buildable_id: StringName, cell: Vector3i, rotation_steps: int
 | `force_position(pos)` | одному | reliable |
 | `killfeed(entry)`, `match_event(kind, data)` | всем | reliable |
 | `pong(client_time, server_time)` | одному | unreliable |
+| `NpcSpikeDirector.receive_npc_states(server_time, payload)` (спайк T-012, режим `batched`) | всем | unreliable_ordered, канал 2, 12 Гц; `payload` — по 7 байт на NPC (`NpcStateCodec`: позиция int16 в см, поворот байтом) |
 
 ### 6.3. Каналы ENet
 | Канал | Назначение |

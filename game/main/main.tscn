@@ -1,13 +1,74 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://maps/test_range/test_range.tscn" id="2_map"]
+[ext_resource type="Script" path="res://game/world/player_spawner.gd" id="3_spawner"]
+[ext_resource type="PackedScene" path="res://game/ui/main_menu/main_menu.tscn" id="4_menu"]
+[ext_resource type="Script" path="res://game/ui/debug/debug_overlay.gd" id="5_debug"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
 
-[node name="BootLabel" type="Label" parent="."]
-offset_left = 24.0
-offset_top = 24.0
-offset_right = 600.0
-offset_bottom = 60.0
-text = "TOYFRONT — stage 1 foundation"
+[node name="World" type="Node3D" parent="."]
+
+[node name="TestRange" parent="World" instance=ExtResource("2_map")]
+
+[node name="MenuCamera" type="Camera3D" parent="World"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.8192, -0.5736, 0, 0.5736, 0.8192, 0, 18, 34)
+current = true
+fov = 60.0
+
+[node name="Players" type="Node3D" parent="World"]
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="World" node_paths=PackedStringArray("spawn_points_root")]
+unique_name_in_owner = true
+spawn_path = NodePath("../Players")
+script = ExtResource("3_spawner")
+spawn_points_root = NodePath("../TestRange/SpawnPoints")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Hud" type="Control" parent="UI"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Crosshair" type="Label" parent="UI/Hud"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -18.0
+offset_right = 12.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu" parent="UI" instance=ExtResource("4_menu")]
+unique_name_in_owner = true
+
+[node name="DebugOverlay" type="CanvasLayer" parent="." node_paths=PackedStringArray("player_spawner")]
+layer = 10
+script = ExtResource("5_debug")
+player_spawner = NodePath("../World/PlayerSpawner")
+
+[node name="Label" type="Label" parent="DebugOverlay"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 700.0
+offset_bottom = 90.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6

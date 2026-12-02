@@ -31,7 +31,9 @@ TOYFRONT — кооперативная многопользовательска
   - все тесты: `tools/run_tests.sh` (macOS/Linux) / `tools\run_tests.ps1` (Windows);
   - выборочно: `tools/run_tests.sh res://tests/unit/core`;
   - без окна (CI): `HEADLESS=1 tools/run_tests.sh` / `tools\run_tests.ps1 -Headless`;
-  - сетевой смоук: `tools/net_test.*` (появится в T-012/T-207).
+  - сетевой смоук (хост + клиент без окна, ждёт `players=2`): `tools/net_smoke.sh` / `tools\net_smoke.ps1`;
+  - поиграть локально в двух окнах (хост + клиент): `tools/play_local.sh` / `tools\play_local.ps1`;
+  - параметры запуска игры (после `--`): `--host`, `--connect=IP`, `--port=N`, `--quit-after-seconds=N`.
 
 ---
 

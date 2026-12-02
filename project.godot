@@ -24,6 +24,7 @@ buses/default_bus_layout="res://core/audio/default_bus_layout.tres"
 [autoload]
 
 Log="*res://core/log/log.gd"
+Net="*res://core/net/net.gd"
 
 [debug]
 

@@ -8,6 +8,8 @@ extends Node
 @onready var _menu_camera: Camera3D = %MenuCamera
 @onready var _spawner: PlayerSpawner = %PlayerSpawner
 @onready var _interaction_prompt: Label = %InteractionPrompt
+@onready var _npc_director: NpcSpikeDirector = %NpcSpikeDirector
+@onready var _spike_probe: NpcSpikeProbe = %NpcSpikeProbe
 
 var _headless: bool = false
 var _args: LaunchArgs
@@ -70,6 +72,8 @@ func _on_session_started() -> void:
 	_set_mouse_captured(true)
 	if _args.smoke_use_lever:
 		get_tree().create_timer(2.0).timeout.connect(_smoke_use_lever)
+	if _args.spike_npcs > 0:
+		_start_spike()
 
 
 func _on_session_ended(reason: String) -> void:
@@ -102,7 +106,16 @@ func _smoke_use_lever() -> void:
 		lever.use_from_local()
 
 
-## Used by tools/net_smoke.*: prints a one-line summary the script checks, then quits.
+## T-012: the host spawns dummies; every peer measures. Vsync is off to see the real headroom.
+func _start_spike() -> void:
+	if not _headless:
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	_spike_probe.begin()
+	if Net.is_server():
+		_npc_director.start(_args.spike_npcs, _args.spike_sync)
+
+
+## Used by tools/net_smoke.* and tools/npc_spike.*: prints one-line summaries the scripts check, then quits.
 func _finish_smoke_test() -> void:
 	var role: String = "offline"
 	if Net.is_active():
@@ -111,5 +124,8 @@ func _finish_smoke_test() -> void:
 	print("SMOKE role=%s peer=%d players=%d peak=%d rtt_ms=%.0f lever=%s" % [
 		role, Net.local_peer_id(), _spawner.player_count(), _spawner.peak_player_count, Net.rtt_ms(),
 		"on" if lever != null and lever.is_on else "off"])
+	if _spike_probe.is_running():
+		print(_spike_probe.summary_line(role))
+		_spike_probe.write_csv(role)
 	Net.leave_silently()
 	get_tree().quit()

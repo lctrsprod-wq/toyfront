@@ -11,9 +11,11 @@ signal connection_failed(reason: String)
 const DEFAULT_PORT: int = 24680
 const MAX_CLIENTS: int = 7
 ## Increase on any change to RPC signatures or spawn data (NETWORKING §6.4).
-const PROTOCOL_VERSION: int = 1
+const PROTOCOL_VERSION: int = 2
 ## Remote entities are rendered this far in the past (NETWORKING §5.3), seconds.
 const INTERPOLATION_DELAY: float = 0.1
+## NPCs update less often (12 Hz), so they are rendered further in the past (NETWORKING §5.3), seconds.
+const NPC_INTERPOLATION_DELAY: float = 0.15
 
 const _PING_INTERVAL: float = 2.0
 const _FAST_PING_INTERVAL: float = 0.25

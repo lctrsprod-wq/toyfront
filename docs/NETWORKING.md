@@ -147,6 +147,7 @@ func request_build(buildable_id: StringName, cell: Vector3i, rotation_steps: int
 | `request_reload` | weapon_slot | reliable | не перезаряжается, есть запас |
 | `request_switch_weapon` | slot | reliable | слот существует |
 | `request_interact` | target_net_id | reliable | дистанция ≤ 3 м, цель существует, действие разрешено |
+| `Interactable.request_use` (реализовано, этап 1) | — (RPC на узле цели) | reliable | игрок пира существует, дистанция ≤ `max_distance` + 1 м, не чаще 5 раз/с на пира |
 | `request_build` | buildable_id, cell, rotation | reliable | см. DESTRUCTION/BuildManager: ОР, дистанция, зона, пересечения, лимиты |
 | `request_repair` | target_net_id | reliable (раз в 0,25 с пока зажато) | дистанция, своя команда, не полное HP, ОР |
 | `request_purchase` | item_id | reliable | ОР, лимиты, место появления |

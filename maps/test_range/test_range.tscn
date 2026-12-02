@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://game/world/props/lever.tscn" id="1_lever"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.32, 0.55, 0.9, 1)
 sky_horizon_color = Color(0.78, 0.87, 0.96, 1)
@@ -182,3 +184,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 23)
 
 [node name="Spawn8" type="Marker3D" parent="SpawnPoints"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, 23)
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Lever" parent="Props" instance=ExtResource("1_lever")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 17.5)

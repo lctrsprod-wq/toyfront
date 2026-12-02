@@ -5,11 +5,13 @@ extends RefCounted
 ##   --connect=ADDRESS          join ADDRESS immediately
 ##   --port=N                   port for host/connect
 ##   --quit-after-seconds=N     quit after N seconds and log a smoke-test summary
+##   --smoke-use-lever          smoke test: toggle the test lever 2 s after joining
 
 var host: bool = false
 var connect_address: String = ""
 var port: int = 0
 var quit_after_seconds: float = 0.0
+var smoke_use_lever: bool = false
 
 
 static func parse(args: PackedStringArray, default_port: int) -> LaunchArgs:
@@ -18,6 +20,8 @@ static func parse(args: PackedStringArray, default_port: int) -> LaunchArgs:
 	for arg: String in args:
 		if arg == "--host":
 			result.host = true
+		elif arg == "--smoke-use-lever":
+			result.smoke_use_lever = true
 		elif arg.begins_with("--connect="):
 			result.connect_address = arg.get_slice("=", 1).strip_edges()
 		elif arg.begins_with("--port="):

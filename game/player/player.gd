@@ -5,6 +5,8 @@ extends CharacterBody3D
 ## sync_* properties through MotionSync. Every other peer renders it via SnapshotBuffer.
 ## Health, weapons and other server-owned state arrive in stage 2 on a separate synchronizer.
 
+const GROUP: StringName = &"players"
+
 @export var movement: PlayerMovementData
 
 ## Peer that controls this character. Set by PlayerSpawner before the node enters the tree.
@@ -24,6 +26,7 @@ var _gravity: float = 9.8
 @onready var _input: PlayerInput = $PlayerInput
 @onready var _camera_rig: PlayerCamera = $CameraRig
 @onready var _name_label: Label3D = $NameLabel
+@onready var _interactor: PlayerInteractor = $Interactor
 
 
 func _enter_tree() -> void:
@@ -32,6 +35,7 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	collision_layer = PhysicsLayers.bit(PhysicsLayers.PLAYER)
 	collision_mask = PhysicsLayers.mask([
 		PhysicsLayers.WORLD, PhysicsLayers.PLAYER, PhysicsLayers.NPC,
@@ -44,12 +48,22 @@ func _ready() -> void:
 	var local: bool = is_local()
 	_input.enabled = local
 	_camera_rig.set_active(local)
+	_interactor.enabled = local
 	_name_label.text = "P%d" % owner_peer_id
 	_name_label.visible = not local
 	set_physics_process(local)
 	set_process(not local)
 	if not local:
 		_motion_sync.synchronized.connect(_on_motion_synchronized)
+
+
+## Returns the player controlled by [param peer_id], or null.
+static func find_by_peer(tree: SceneTree, peer_id: int) -> Player:
+	for node: Node in tree.get_nodes_in_group(GROUP):
+		var player: Player = node as Player
+		if player != null and player.owner_peer_id == peer_id:
+			return player
+	return null
 
 
 func is_local() -> bool:

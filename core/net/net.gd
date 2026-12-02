@@ -19,9 +19,13 @@ const _PING_INTERVAL: float = 2.0
 const _FAST_PING_INTERVAL: float = 0.25
 
 var clock: ClockSync = ClockSync.new()
+## Traffic over the last full second, bytes/s (ENet totals incl. headers).
+var bytes_sent_per_second: float = 0.0
+var bytes_received_per_second: float = 0.0
 
 var _active: bool = false
 var _ping_timer: float = 0.0
+var _traffic_timer: float = 0.0
 
 
 func _ready() -> void:
@@ -33,7 +37,10 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if not _active or multiplayer.is_server():
+	if not _active:
+		return
+	_update_traffic(delta)
+	if multiplayer.is_server():
 		return
 	_ping_timer -= delta
 	if _ping_timer <= 0.0:
@@ -68,6 +75,19 @@ func join(address: String, port: int = DEFAULT_PORT) -> Error:
 	multiplayer.multiplayer_peer = peer
 	Log.info(&"net", "Connecting to %s:%d" % [address, port])
 	return OK
+
+
+## Sends a client request to the server. On the host it calls the handler directly, so the
+## same validation path runs for everyone (NETWORKING §6). Convention: the RPC is
+## `request_<x>(args...)` and the server handler is `_handle_<x>(peer_id, args...)`.
+func send_to_server(target: Node, request: StringName, args: Array = []) -> void:
+	if not _active:
+		return
+	if multiplayer.is_server():
+		var handler: StringName = StringName("_handle_" + String(request).trim_prefix("request_"))
+		target.callv(handler, [multiplayer.get_unique_id()] + args)
+	else:
+		target.callv(&"rpc_id", [1, request] + args)
 
 
 func leave(reason: String = "left") -> void:
@@ -111,6 +131,17 @@ func server_time() -> float:
 
 func rtt_ms() -> float:
 	return 0.0 if multiplayer.is_server() else clock.rtt * 1000.0
+
+
+func _update_traffic(delta: float) -> void:
+	_traffic_timer += delta
+	if _traffic_timer < 1.0:
+		return
+	var enet: ENetMultiplayerPeer = multiplayer.multiplayer_peer as ENetMultiplayerPeer
+	if enet != null and enet.host != null:
+		bytes_sent_per_second = enet.host.pop_statistic(ENetConnection.HOST_TOTAL_SENT_DATA) / _traffic_timer
+		bytes_received_per_second = enet.host.pop_statistic(ENetConnection.HOST_TOTAL_RECEIVED_DATA) / _traffic_timer
+	_traffic_timer = 0.0
 
 
 @rpc("any_peer", "call_remote", "unreliable", 3)

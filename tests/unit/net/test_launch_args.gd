@@ -21,3 +21,8 @@ func test_parses_all_options() -> void:
 func test_rejects_invalid_port() -> void:
 	var args: LaunchArgs = LaunchArgs.parse(PackedStringArray(["--port=99999"]), 24680)
 	assert_int(args.port).is_equal(24680)
+
+
+func test_smoke_use_lever_flag() -> void:
+	var args: LaunchArgs = LaunchArgs.parse(PackedStringArray(["--smoke-use-lever"]), 24680)
+	assert_bool(args.smoke_use_lever).is_true()

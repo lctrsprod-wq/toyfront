@@ -4,6 +4,7 @@
 [ext_resource type="Resource" path="res://data/player/player_movement.tres" id="2_movement"]
 [ext_resource type="Script" path="res://game/player/player_input.gd" id="3_input"]
 [ext_resource type="Script" path="res://game/player/player_camera.gd" id="4_camera"]
+[ext_resource type="Script" path="res://game/player/player_interactor.gd" id="5_interactor"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
@@ -82,6 +83,11 @@ margin = 0.1
 
 [node name="Camera" type="Camera3D" parent="CameraRig/Pitch/SpringArm"]
 fov = 70.0
+
+[node name="Interactor" type="Node" parent="." node_paths=PackedStringArray("camera", "body")]
+script = ExtResource("5_interactor")
+camera = NodePath("../CameraRig/Pitch/SpringArm/Camera")
+body = NodePath("..")
 
 [node name="MotionSync" type="MultiplayerSynchronizer" parent="."]
 replication_interval = 0.033

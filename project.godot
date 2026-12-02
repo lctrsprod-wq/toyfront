@@ -25,6 +25,8 @@ buses/default_bus_layout="res://core/audio/default_bus_layout.tres"
 
 Log="*res://core/log/log.gd"
 Net="*res://core/net/net.gd"
+GameEvents="*res://core/events/game_events.gd"
+AudioManager="*res://core/audio/audio_manager.gd"
 
 [debug]
 

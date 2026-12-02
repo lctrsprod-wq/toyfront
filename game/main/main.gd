@@ -7,8 +7,10 @@ extends Node
 @onready var _hud: Control = %Hud
 @onready var _menu_camera: Camera3D = %MenuCamera
 @onready var _spawner: PlayerSpawner = %PlayerSpawner
+@onready var _interaction_prompt: Label = %InteractionPrompt
 
 var _headless: bool = false
+var _args: LaunchArgs
 
 
 func _ready() -> void:
@@ -23,9 +25,12 @@ func _ready() -> void:
 	Net.connection_failed.connect(_on_connection_failed)
 	_menu.host_requested.connect(_on_host_requested)
 	_menu.join_requested.connect(_on_join_requested)
+	GameEvents.local_interaction_prompt_changed.connect(_on_interaction_prompt_changed)
 	_hud.visible = false
+	_interaction_prompt.text = ""
 
-	var args: LaunchArgs = LaunchArgs.parse(OS.get_cmdline_user_args(), Net.DEFAULT_PORT)
+	_args = LaunchArgs.parse(OS.get_cmdline_user_args(), Net.DEFAULT_PORT)
+	var args: LaunchArgs = _args
 	if args.quit_after_seconds > 0.0:
 		get_tree().create_timer(args.quit_after_seconds).timeout.connect(_finish_smoke_test)
 	if args.host:
@@ -63,6 +68,8 @@ func _on_session_started() -> void:
 	_menu.set_busy(false)
 	_hud.visible = true
 	_set_mouse_captured(true)
+	if _args.smoke_use_lever:
+		get_tree().create_timer(2.0).timeout.connect(_smoke_use_lever)
 
 
 func _on_session_ended(reason: String) -> void:
@@ -78,10 +85,21 @@ func _on_connection_failed(reason: String) -> void:
 	_menu.set_status(tr("Could not connect: %s") % reason)
 
 
+func _on_interaction_prompt_changed(prompt: String) -> void:
+	_interaction_prompt.text = prompt
+
+
 func _set_mouse_captured(captured: bool) -> void:
 	if _headless:
 		return
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if captured else Input.MOUSE_MODE_VISIBLE
+
+
+func _smoke_use_lever() -> void:
+	var lever: Lever = get_tree().get_first_node_in_group(Lever.GROUP) as Lever
+	if lever != null:
+		Log.info(&"smoke", "Using lever")
+		lever.use_from_local()
 
 
 ## Used by tools/net_smoke.*: prints a one-line summary the script checks, then quits.
@@ -89,7 +107,9 @@ func _finish_smoke_test() -> void:
 	var role: String = "offline"
 	if Net.is_active():
 		role = "host" if Net.is_server() else "client"
-	print("SMOKE role=%s peer=%d players=%d peak=%d rtt_ms=%.0f" % [
-		role, Net.local_peer_id(), _spawner.player_count(), _spawner.peak_player_count, Net.rtt_ms()])
+	var lever: Lever = get_tree().get_first_node_in_group(Lever.GROUP) as Lever
+	print("SMOKE role=%s peer=%d players=%d peak=%d rtt_ms=%.0f lever=%s" % [
+		role, Net.local_peer_id(), _spawner.player_count(), _spawner.peak_player_count, Net.rtt_ms(),
+		"on" if lever != null and lever.is_on else "off"])
 	Net.leave_silently()
 	get_tree().quit()

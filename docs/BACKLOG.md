@@ -10,6 +10,7 @@
 ## 1. Статус
 
 ### Реализовано
+- Каркас проекта (T-001/T-002/T-003, ветка `stage-1/foundation`): `project.godot` под Godot 4.7.2 (Jolt, слои, Input Map, типизация как ошибки), шины аудио, `Log`, `PhysicsLayers`, `AudioBuses`, GdUnit4 6.2.3, 3 набора юнит-тестов, скрипты `tools/run_tests.*`. **Не запускалось в Godot** — нужна проверка на машине автора.
 - Документы этапа 0: GDD, TECHNICAL_DESIGN, NETWORKING, DESTRUCTION_SYSTEM, NPC_AND_SQUADS, ROADMAP, TEST_PLAN, BACKLOG, CLAUDE.md, ADR.
 
 ### Текущие задачи

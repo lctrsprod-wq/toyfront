@@ -338,7 +338,7 @@ toyfront/
 ├── .gitignore  .gitattributes  .editorconfig
 ├── docs/                       # эти документы + ADR
 ├── addons/                     # gdUnit4 и др. (версии фиксируются)
-├── core/                       # autoload: net/, session/, registry/, events/, audio/, settings/, log/
+├── core/                       # autoload и общие константы: net/, session/, registry/, events/, audio/, settings/, log/, physics/
 ├── game/
 │   ├── components/             # health/, hurtbox/, team/, destructible/, interactable/, net_entity/
 │   ├── combat/                 # damage/, weapons/, projectiles/, explosions/

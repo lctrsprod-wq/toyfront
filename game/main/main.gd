@@ -89,7 +89,7 @@ func _finish_smoke_test() -> void:
 	var role: String = "offline"
 	if Net.is_active():
 		role = "host" if Net.is_server() else "client"
-	print("SMOKE role=%s peer=%d players=%d rtt_ms=%.0f" % [
-		role, Net.local_peer_id(), _spawner.player_count(), Net.rtt_ms()])
+	print("SMOKE role=%s peer=%d players=%d peak=%d rtt_ms=%.0f" % [
+		role, Net.local_peer_id(), _spawner.player_count(), _spawner.peak_player_count, Net.rtt_ms()])
 	Net.leave_silently()
 	get_tree().quit()

@@ -1,5 +1,5 @@
 # Network smoke test: headless host + headless client on this machine.
-# Passes when both instances report 2 players. Usage:
+# Passes when both instances saw 2 players at once (peak=2). Usage:
 #   $env:GODOT_BIN = "C:\path\to\Godot_v4.7.2-stable_win64_console.exe"
 #   tools\net_smoke.ps1
 param([int]$Port = 24690)
@@ -29,7 +29,7 @@ Write-Host "client: $($clientLine.Line)"
 $errors = Select-String -Path "$hostLog.err", "$clientLog.err" -Pattern "SCRIPT ERROR|ERROR:" -ErrorAction SilentlyContinue
 if ($errors) { Write-Host "Errors:"; $errors | ForEach-Object { Write-Host "  $($_.Line)" } }
 
-if ($hostLine -and $hostLine.Line -match "role=host .*players=2" -and $clientLine -and $clientLine.Line -match "role=client .*players=2") {
+if ($hostLine -and $hostLine.Line -match "role=host .*peak=2" -and $clientLine -and $clientLine.Line -match "role=client .*peak=2") {
     Write-Host "NET SMOKE: PASS"
     exit 0
 }

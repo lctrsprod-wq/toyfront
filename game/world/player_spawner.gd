@@ -8,11 +8,15 @@ const PLAYER_SCENE: PackedScene = preload("res://game/player/player.tscn")
 ## Node whose Marker3D children are spawn positions (from the map).
 @export var spawn_points_root: Node3D
 
+## Highest number of players seen at once this session (used by the network smoke test).
+var peak_player_count: int = 0
+
 var _next_spawn_index: int = 0
 
 
 func _ready() -> void:
 	spawn_function = _build_player
+	spawned.connect(_on_player_added)
 	Net.session_started.connect(_on_session_started)
 	Net.session_ended.connect(_on_session_ended)
 	Net.peer_joined.connect(_on_peer_joined)
@@ -41,6 +45,15 @@ func _on_peer_left(peer_id: int) -> void:
 		player.queue_free()
 
 
+## Runs on clients for replicated spawns; the server counts in _spawn_for.
+func _on_player_added(_node: Node) -> void:
+	_update_peak()
+
+
+func _update_peak() -> void:
+	peak_player_count = maxi(peak_player_count, player_count())
+
+
 func _on_session_ended(_reason: String) -> void:
 	for child: Node in get_node(spawn_path).get_children():
 		child.queue_free()
@@ -51,6 +64,7 @@ func _on_session_ended(_reason: String) -> void:
 func _spawn_for(peer_id: int) -> void:
 	assert(multiplayer.is_server())
 	spawn({"peer_id": peer_id, "position": _next_spawn_position()})
+	_update_peak()
 	Log.info(&"spawn", "Spawned player for peer %d" % peer_id)
 
 

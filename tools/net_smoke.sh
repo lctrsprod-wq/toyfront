@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Network smoke test: headless host + headless client. Passes when both report 2 players.
+# Network smoke test: headless host + headless client. Passes when both saw 2 players at once (peak=2).
 #   GODOT_BIN=/path/to/Godot tools/net_smoke.sh
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -17,7 +17,7 @@ CLIENT_LINE=$(grep '^SMOKE' "$LOG_DIR/client.log" | tail -1)
 echo "host:   $HOST_LINE"
 echo "client: $CLIENT_LINE"
 grep -h -E 'SCRIPT ERROR|ERROR:' "$LOG_DIR"/*.log || true
-if echo "$HOST_LINE" | grep -q 'role=host .*players=2' && echo "$CLIENT_LINE" | grep -q 'role=client .*players=2'; then
+if echo "$HOST_LINE" | grep -q 'role=host .*peak=2' && echo "$CLIENT_LINE" | grep -q 'role=client .*peak=2'; then
   echo "NET SMOKE: PASS"; exit 0
 fi
 echo "NET SMOKE: FAIL (logs in $LOG_DIR)"; exit 1

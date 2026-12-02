@@ -1,0 +1,31 @@
+# Godot 4
+.godot/
+/android/
+*.tmp
+
+# Exports and builds
+/build/
+/export/
+*.pck
+*.exe
+*.dmg
+*.app/
+
+# Test reports (GdUnit4)
+/reports/
+/addons/gdUnit4/reports/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.fleet/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local secrets / overrides
+*.local.*
+.env

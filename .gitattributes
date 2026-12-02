@@ -1,0 +1,37 @@
+# Normalize text files to LF in the repository (Windows checkouts stay LF too:
+# Godot handles LF everywhere and it keeps diffs clean across Windows/macOS).
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Godot text formats
+*.gd    text eol=lf
+*.tscn  text eol=lf
+*.tres  text eol=lf
+*.godot text eol=lf
+*.import text eol=lf
+*.cfg   text eol=lf
+*.uid   text eol=lf
+*.svg   text eol=lf
+
+# Binary assets in assets/ and assets_src/ go to Git LFS
+assets/**/*.png  filter=lfs diff=lfs merge=lfs -text
+assets/**/*.jpg  filter=lfs diff=lfs merge=lfs -text
+assets/**/*.webp filter=lfs diff=lfs merge=lfs -text
+assets/**/*.exr  filter=lfs diff=lfs merge=lfs -text
+assets/**/*.glb  filter=lfs diff=lfs merge=lfs -text
+assets/**/*.wav  filter=lfs diff=lfs merge=lfs -text
+assets/**/*.ogg  filter=lfs diff=lfs merge=lfs -text
+assets/**/*.mp3  filter=lfs diff=lfs merge=lfs -text
+assets/**/*.ttf  filter=lfs diff=lfs merge=lfs -text
+assets/**/*.otf  filter=lfs diff=lfs merge=lfs -text
+assets_src/**    filter=lfs diff=lfs merge=lfs -text
+*.blend          filter=lfs diff=lfs merge=lfs -text
+*.psd            filter=lfs diff=lfs merge=lfs -text
+
+# Small images outside assets/ (docs, icons) stay in plain git
+*.png binary
+*.jpg binary
